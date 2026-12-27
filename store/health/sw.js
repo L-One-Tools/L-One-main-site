@@ -1,5 +1,5 @@
 // Only cache this topic's static files. External covers and video stay online.
-const build = '116ea1e48e25cd';
+const build = '6233c13ee6f978';
 const prefix = 'lone-health-';
 const cacheName = prefix+build;
 const assets = ['index.html','health.css','study.css','health.js','study.js','films.js','study-data.js','cover.jpg'];

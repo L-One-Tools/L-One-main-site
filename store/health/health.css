@@ -19,3 +19,68 @@ footer.wrap{border-top:1px solid var(--line);padding:24px 0 45px;margin-top:64px
 @media(max-width:720px){nav a:last-child{display:block;padding-left:8px;font-size:0}nav a:last-child:after{content:"Store ↗";font-size:12px}.logo,nav a{white-space:nowrap}.card .muted{line-height:1.65}.player .fallback{justify-content:flex-end;padding:6%;font-size:14px}}
 @media(max-width:385px){nav a:last-child{display:none}}
 @media(max-width:307px){.mast{flex-wrap:wrap;height:auto;padding:9px 0}.heroInfo h1{font-size:21px}.tiles{grid-template-columns:1fr}}
+
+.season,.mode{display:flex;align-items:center;gap:10px}.season{margin:18px 0;flex-wrap:wrap;font-size:14px}.mode{margin-left:auto;background:#f1f4fa;padding:4px;gap:2px;border-radius:12px}.mode button,#annual,#more,.external{border-radius:9px;font-weight:600;padding:8px 16px}
+#annual,#more{background:#edf2ff;color:var(--blue)}#annual[aria-pressed=true],#more:hover{color:white;background:var(--blue)}
+.mode button[aria-pressed=true]{color:var(--blue);background:white;box-shadow:0 1px 4px #25467a20}
+#cutoff{color:var(--sub);font-size:12px}
+#more{display:block;margin:24px auto}.external{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:white;color:var(--blue);white-space:nowrap}
+.series{display:grid;grid-template-columns:minmax(0,1fr);max-height:300px;overflow:auto;overscroll-behavior:contain;padding:3px}
+.series a{font-size:12px;overflow-wrap:anywhere}.series b{display:block;font-size:14px;margin-top:4px}.filmTitle,.script,.card,.viewing{min-width:0;overflow-wrap:anywhere}
+@media(max-width:700px){.season{font-size:12px;gap:5px}.mode button,#annual{padding:7px 9px}#cutoff{width:100%;order:3}.series{max-height:220px}}
+
+.original,.translation,.filmFacts,.versionInfo,.detailMeta{overflow-wrap:anywhere;min-width:0;max-width:100%}
+.original{white-space:pre-wrap;letter-spacing:-.014em;line-height:1.36}
+.translation{color:#505b71;font-size:14px;line-height:1.55;margin-top:5px}
+.filmFacts{display:flex;flex-wrap:wrap;align-items:center;gap:2px 13px;margin-top:8px;font-size:12px;font-variant-numeric:tabular-nums;color:#556078}
+.filmFacts span{display:inline-flex;align-items:center;gap:6px}.filmFacts span:before{content:"";width:0;height:0;border-left:6px solid currentColor;border-top:4px solid transparent;border-bottom:4px solid transparent}
+.cardTitle{display:block;margin-top:13px}.card h3.original{font-size:16px;font-weight:670}
+.productLine{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:8px}
+.productLine .brand{color:#2646bd;margin:0;font-size:13px;font-weight:560}.versions{font-size:12px;color:var(--sub);white-space:nowrap}
+.hero{aspect-ratio:auto;min-height:clamp(345px,31vw,470px);display:flex;align-items:stretch}
+.heroInfo{position:relative;width:100%;padding:38px 5% 82px;gap:16px}
+.heroText{width:57%}.heroInfo h1.original{font-size:clamp(25px,2.35vw,38px);letter-spacing:-.025em;line-height:1.2;max-width:100%;text-wrap:pretty}
+.heroInfo .translation{color:#e3ecff;font-size:clamp(15px,1.21vw,19px);margin-top:10px}
+.heroInfo .filmFacts,.heroMeta{color:#dce7ff;font-size:14px}.heroInfo .filmFacts{margin-top:14px}.heroMeta{font-weight:600}.hero:after{background:linear-gradient(90deg,#081935 29%,#081935e8 46%,#06163400 83%),linear-gradient(0deg,#0006,transparent 23%)}
+.filmTitle h1{font-size:clamp(19px,1.95vw,27px)}.filmTitle .translation{font-size:17px}.filmTitle .filmFacts{font-size:14px}
+.detailMeta,.versionInfo{font-size:13px;color:var(--sub);margin:8px 0}.detailMeta span{display:inline-block;margin-left:7px;color:#224ad0;background:#eef3ff;padding:1px 7px;border-radius:4px}
+.series .versionInfo{margin-bottom:0;font-size:12px}.series .selected :is(.translation,.filmFacts,.versionInfo){color:white}.series .translation{font-size:13px}
+.evidence,.guide{font-size:13px;color:#435471}.evidence{margin:12px 0}.evidence summary,.guide summary{cursor:pointer;color:#2849b7;font-weight:550}
+.evidence dl,.guide dl>div{display:grid;grid-template-columns:8em minmax(0,1fr);gap:6px 12px}.evidence dd,.guide dd{margin:0;overflow-wrap:anywhere}.evidence dt,.guide dt{font-weight:600}
+.evidence a{color:var(--blue)}.guide p{margin:10px 0}.guide dl>div{margin:6px 0}.resultsHead{display:flex;justify-content:space-between;align-items:center;gap:6px 14px;flex-wrap:wrap;margin:15px 0}.resultsHead #count{margin:0}.guide[open]{width:100%;padding:16px;background:#f6f8fd;border-radius:12px}
+@media(max-width:720px){
+.hero{height:auto;min-height:0}.heroInfo{padding:40vw 5% 72px;gap:9px}.heroText{width:100%}.heroInfo h1.original{font-size:clamp(19px,4.8vw,26px)}.heroInfo .translation{font-size:14px;margin-top:6px}
+.heroInfo .filmFacts,.heroMeta{font-size:12px}.heroInfo .filmFacts{margin-top:9px}.hero .pager{bottom:16px}
+.hero:after{background:linear-gradient(0deg,#07112b 0, #07112b calc(100% - 47vw),transparent calc(100% - 22vw))}
+.card h3.original{font-size:15px}.card .translation{font-size:13px}.filmFacts{gap:2px 10px}.filmTitle .translation{font-size:15px}
+}
+@media(max-width:540px){.tiles{grid-template-columns:minmax(0,1fr);gap:26px}.card h3.original{font-size:17px}.card .translation{font-size:14px}.card .filmFacts{font-size:13px}.guide dl>div,.evidence dl{grid-template-columns:6.7em minmax(0,1fr)}}
+
+.cnNav,.cnActions,.creditTop,.caseSearch,.sourceBox,.cnModal>div{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+.cnNav{margin:24px 0 12px}
+.cnNav>a,.cnNav>button,.cnActions>a,.cnActions>button,.caseSearch button,.sourceBox>a,.cnChip{background:#eef2ff;color:#2047cf;font-size:13px;font-weight:600;border-radius:8px;padding:8px 14px}
+.cnNav [aria-current=page],.cnNav [aria-pressed=true],.cnActions>a:first-child,.sourceBox .cnFirst{color:white;background:var(--blue)}
+#marketNav a:last-child{margin-left:auto;color:#006751;background:#e2f8ef}
+.cnNav a:hover,.cnActions a:hover,.cnNav button:hover,.sourceBox a:hover,.cnChip:hover{box-shadow:inset 0 0 0 1px currentColor}
+.cnChip{display:inline-flex;padding:4px 9px;background:#e4f6f1;color:#006653;font-size:12px;margin:6px 0 0}
+#marketNote,.caseNote,.caseDate{color:var(--sub);font-size:13px;line-height:1.7}
+.sourceBox{padding:12px 14px;background:#f4f7fc;border:1px solid #e1e7f1;border-radius:12px;margin-bottom:12px;font-size:13px}
+.sourceBox small{width:100%;font-size:12px;color:#495c76;line-height:1.7;overflow-wrap:anywhere}
+.sourceBox details{width:100%;cursor:pointer}.sourceBox details a{display:block;padding:6px;color:#143fbd}
+.studioHead{background:linear-gradient(116deg,#071735,#133a87);border-radius:18px;color:#fff;padding:32px clamp(18px,4vw,56px)}
+.studioHead h1{font-size:clamp(25px,3vw,44px);margin:12px 0 15px;line-height:1.36}
+.studioHead p{max-width:700px;font-size:14px;line-height:1.9;color:#dce9ff}
+.caseGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0 36px}
+.caseSearch{border:1px solid var(--line);padding:8px 12px;border-radius:12px;margin:16px 0 10px}
+.caseSearch input{flex:1;min-width:135px}.caseSearch span{font-size:13px;color:var(--sub)}
+.studioCard{border:1px solid #dce3ef;border-radius:16px;padding:22px;display:flex;flex-direction:column;overflow-wrap:anywhere}
+.studioCard:only-child{grid-column:1/-1}
+.creditTop{justify-content:space-between;color:var(--blue);font-size:14px}.creditTop span{font-size:12px;color:#007157}
+.studioCard h2{font-size:21px;margin:14px 0 8px;line-height:1.4}
+.credit{font-size:14px;font-weight:600;margin:15px 0 5px}
+.studioCard p{line-height:1.8;font-size:14px;color:#48546a;margin-bottom:22px}
+.cnActions{margin-top:auto}.cnActions>*{white-space:nowrap}
+.cnModal{width:min(94vw,960px);border:0;border-radius:15px;padding:18px}.cnModal::backdrop{background:#07112bcc}
+.cnModal>div{margin-bottom:12px;justify-content:space-between}.cnModal a{color:var(--blue);font-size:13px}
+.cnModal iframe{border:none;width:100%;aspect-ratio:16/9;background:black;max-height:72vh}
+@media(max-width:720px){.caseGrid{grid-template-columns:1fr}.studioCard{padding:15px}.studioCard h2{font-size:18px}.cnNav,.cnActions{gap:5px}.cnNav>a,.cnNav>button,.cnActions>a,.cnActions>button,.sourceBox>a,.caseSearch button{padding:7px 8px;font-size:12px}.cnNav{margin-top:15px}.caseSearch input{font-size:14px}.caseSearch{padding:6px}.studioHead{padding:20px}.cnChip{font-size:11px}.sourceBox{padding:9px}}

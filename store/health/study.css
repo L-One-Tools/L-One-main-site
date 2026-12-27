@@ -24,7 +24,7 @@
 .cue:hover,.cue:focus-within{background:#f6f8fd}
 .stamp{font-size:12px;line-height:1.5;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap;letter-spacing:.02em;border-radius:5px;padding:2px 6px;background:#edf2ff;color:#2449c9;flex:none}
 .untimed .lines .stamp{display:none}
-.noTrack{margin:auto;padding:22px;font-size:14px;line-height:1.8}
+.noTrack{margin:0;padding:26px 20px;font-size:14px;line-height:1.7;overflow:auto}
 .noTrack b{font-size:18px}
 .noTrack p{color:var(--sub);margin:9px 0 19px}
 .noTrack button{font-weight:600;margin-right:18px;color:var(--blue)}
@@ -105,3 +105,24 @@
  .studyLarge .fork:first-child:before{display:block;border-left:1px solid var(--tone)}
  .studyLarge .fork:first-child:after{border-radius:0;border-top:0;top:50%}
 }
+
+.noTrack .getTrack{border-radius:10px;padding:11px 18px;font-size:14px;display:block;background:var(--blue);color:white;margin:0 0 20px;width:100%}
+.getTrack:disabled{background:#eaf0ff;color:#4860b6;cursor:wait}
+.noTrack>div:last-child{font-size:13px}
+.trackSaved{margin:0 14px 7px;padding:6px 10px;border-radius:7px;background:#e8faf2;color:#106849;font-size:12px}
+#study{width:100%;align-self:start;height:clamp(425px,49vw,690px)}
+@media(max-width:760px){#study{height:clamp(335px,48dvh,490px)}.noTrack{padding:16px}.noTrack p{margin:6px 0 12px}.noTrack .getTrack{margin-bottom:12px}}
+.languageBar{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0 15px 6px;color:var(--sub);font-size:12px;min-height:34px}
+.languageBar [role=group]{background:#eef1f7;display:flex;border-radius:9px;padding:3px;gap:2px}
+.languageBar button{font-size:13px;color:#53607c;border-radius:7px;padding:5px 12px;white-space:nowrap}
+.languageBar [aria-pressed=true]{background:white;box-shadow:0 1px 4px #13255d19;font-weight:650;color:var(--blue)}
+.languageBar [data-retranslate]{color:var(--blue);background:#eff3ff}
+.languageBar small{font-size:11px}
+.cuePair{min-width:0;flex:1}
+.cuePair span{display:block;white-space:pre-line}
+.cueOriginal{color:#53617a;font-size:14px;line-height:1.5}
+.cueOriginal+.cueChinese{margin-top:5px}
+.cueChinese{color:#10172a;font-weight:500;line-height:1.7}
+.lines .cue+.cue{border-top:1px solid #eef0f6}
+.savedLabel{color:#14745a;font-size:11px}
+@media(max-width:400px){.languageBar button{padding:5px 9px}.studyBar{gap:5px;padding:0 10px}.studyBar button{padding:5px 8px}.lines .cue{gap:8px}}
