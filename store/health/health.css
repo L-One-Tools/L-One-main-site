@@ -37,9 +37,16 @@ footer.wrap{border-top:1px solid var(--line);padding:24px 0 45px;margin-top:64px
 .cardTitle{display:block;margin-top:13px}.card h3.original{font-size:16px;font-weight:670}
 .productLine{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:8px}
 .productLine .brand{color:#2646bd;margin:0;font-size:13px;font-weight:560}.versions{font-size:12px;color:var(--sub);white-space:nowrap}
-.hero{aspect-ratio:auto;min-height:clamp(345px,31vw,470px);display:flex;align-items:stretch}
+.hero{aspect-ratio:auto;height:clamp(345px,31vw,470px);display:flex;align-items:stretch}
+.hero,.poster,.cardTitle{touch-action:pan-y pinch-zoom}
+.heroInfo{min-width:0}
+.heroInfo :is(.overline,.original,.translation,.heroMeta){display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.heroInfo .filmFacts{flex-wrap:nowrap;white-space:nowrap}
+.heroInfo .translation{line-height:1.5}
+.heroInfo h1.original:hover{text-decoration:underline;text-underline-offset:.14em;text-decoration-thickness:1px}
+.heroInfo .original+.filmFacts{margin-top:calc(24px + clamp(22.5px,1.815vw,28.5px))}
 .heroInfo{position:relative;width:100%;padding:38px 5% 82px;gap:16px}
-.heroText{width:57%}.heroInfo h1.original{font-size:clamp(25px,2.35vw,38px);letter-spacing:-.025em;line-height:1.2;max-width:100%;text-wrap:pretty}
+.heroText{width:57%}.heroInfo h1.original{font-size:clamp(25px,2.35vw,38px);letter-spacing:-.025em;line-height:1.2;max-width:100%;white-space:nowrap}
 .heroInfo .translation{color:#e3ecff;font-size:clamp(15px,1.21vw,19px);margin-top:10px}
 .heroInfo .filmFacts,.heroMeta{color:#dce7ff;font-size:14px}.heroInfo .filmFacts{margin-top:14px}.heroMeta{font-weight:600}.hero:after{background:linear-gradient(90deg,#081935 29%,#081935e8 46%,#06163400 83%),linear-gradient(0deg,#0006,transparent 23%)}
 .filmTitle h1{font-size:clamp(19px,1.95vw,27px)}.filmTitle .translation{font-size:17px}.filmTitle .filmFacts{font-size:14px}
@@ -49,12 +56,13 @@ footer.wrap{border-top:1px solid var(--line);padding:24px 0 45px;margin-top:64px
 .evidence dl,.guide dl>div{display:grid;grid-template-columns:8em minmax(0,1fr);gap:6px 12px}.evidence dd,.guide dd{margin:0;overflow-wrap:anywhere}.evidence dt,.guide dt{font-weight:600}
 .evidence a{color:var(--blue)}.guide p{margin:10px 0}.guide dl>div{margin:6px 0}.resultsHead{display:flex;justify-content:space-between;align-items:center;gap:6px 14px;flex-wrap:wrap;margin:15px 0}.resultsHead #count{margin:0}.guide[open]{width:100%;padding:16px;background:#f6f8fd;border-radius:12px}
 @media(max-width:720px){
-.hero{height:auto;min-height:0}.heroInfo{padding:40vw 5% 72px;gap:9px}.heroText{width:100%}.heroInfo h1.original{font-size:clamp(19px,4.8vw,26px)}.heroInfo .translation{font-size:14px;margin-top:6px}
-.heroInfo .filmFacts,.heroMeta{font-size:12px}.heroInfo .filmFacts{margin-top:9px}.hero .pager{bottom:16px}
+.hero{height:calc(40vw + 174px);min-height:0}.heroInfo{padding:0 4% 57px;gap:5px}.heroText{width:100%}.heroInfo h1.original{font-size:clamp(17px,4.5vw,23px)}.heroInfo .translation{font-size:13px;margin-top:4px}
+.heroInfo .filmFacts,.heroMeta{font-size:12px}.heroInfo .filmFacts{margin-top:5px}.heroInfo .original+.filmFacts{margin-top:28.5px}
+.hero .pager{bottom:7px;left:4%}.pager button{width:40px;height:40px}.pager{font-size:12px}
 .hero:after{background:linear-gradient(0deg,#07112b 0, #07112b calc(100% - 47vw),transparent calc(100% - 22vw))}
 .card h3.original{font-size:15px}.card .translation{font-size:13px}.filmFacts{gap:2px 10px}.filmTitle .translation{font-size:15px}
 }
-@media(max-width:540px){.tiles{grid-template-columns:minmax(0,1fr);gap:26px}.card h3.original{font-size:17px}.card .translation{font-size:14px}.card .filmFacts{font-size:13px}.guide dl>div,.evidence dl{grid-template-columns:6.7em minmax(0,1fr)}}
+@media(max-width:540px){.guide dl>div,.evidence dl{grid-template-columns:6.7em minmax(0,1fr)}}
 
 .cnNav,.cnActions,.creditTop,.caseSearch,.sourceBox,.cnModal>div{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
 .cnNav{margin:24px 0 12px}
@@ -83,4 +91,55 @@ footer.wrap{border-top:1px solid var(--line);padding:24px 0 45px;margin-top:64px
 .cnModal{width:min(94vw,960px);border:0;border-radius:15px;padding:18px}.cnModal::backdrop{background:#07112bcc}
 .cnModal>div{margin-bottom:12px;justify-content:space-between}.cnModal a{color:var(--blue);font-size:13px}
 .cnModal iframe{border:none;width:100%;aspect-ratio:16/9;background:black;max-height:72vh}
-@media(max-width:720px){.caseGrid{grid-template-columns:1fr}.studioCard{padding:15px}.studioCard h2{font-size:18px}.cnNav,.cnActions{gap:5px}.cnNav>a,.cnNav>button,.cnActions>a,.cnActions>button,.sourceBox>a,.caseSearch button{padding:7px 8px;font-size:12px}.cnNav{margin-top:15px}.caseSearch input{font-size:14px}.caseSearch{padding:6px}.studioHead{padding:20px}.cnChip{font-size:11px}.sourceBox{padding:9px}}
+@media(max-width:720px){.cnNav,.cnActions{gap:5px}.cnNav>a,.cnNav>button,.cnActions>a,.cnActions>button,.sourceBox>a,.caseSearch button{padding:7px 8px;font-size:12px}.cnNav{margin-top:15px}.caseSearch input{font-size:14px}.caseSearch{padding:6px}.studioHead{padding:20px}.cnChip{font-size:11px}.sourceBox{padding:9px}}
+
+@media(max-width:720px){
+ body{font-size:14px;-webkit-text-size-adjust:100%}
+ .wrap{width:94%}.mast{height:56px}.logo{font-size:16px}.logo svg{width:24px}
+ nav{gap:10px}.cnNav{margin:12px 0 8px}
+ #marketNav{flex-wrap:nowrap;gap:4px}
+ #marketNav a{white-space:nowrap;text-align:center;font-size:clamp(11px,3vw,13px);flex:1 0 auto;padding:9px 3px}
+ #marketNote,.caseNote,#cutoff{font-size:11px}
+ #cats{margin:4px 0 10px;gap:17px}#cats button{font-size:13px;padding:10px 0}
+ .season{margin:10px 0;gap:4px;font-size:12px}.mode button,#annual{padding:7px 8px}
+ .search{flex:1;min-width:0;padding:7px}.controls>button{padding:9px 7px}
+ .search input,.caseSearch input{font-size:16px}
+ input::placeholder{font-size:12px}
+ #filters{gap:6px}#filters>*{flex:1 1 45%;min-width:0;padding:9px 5px;font-size:12px}
+ .resultsHead{margin:10px 0;gap:4px}#count,.guide{font-size:11.5px}
+ .section{margin:16px 0 22px}.line{margin-bottom:10px}.line h2{font-size:18px}.line button,.line small{font-size:12px}
+ .tiles,.caseGrid,.directory{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 10px;align-items:start}
+ /* The JS measurement adds the vertical gutter to each natural card height. */
+ .flow{grid-auto-rows:8px;row-gap:0}
+ .flow>*{grid-row-end:span var(--rows,1)}
+ .cardTitle{margin-top:7px}.card h3.original{font-size:clamp(13px,3.5vw,15px);line-height:1.35}
+ .card .translation{font-size:12px;line-height:1.45;margin-top:3px}
+ .card :is(.original,.translation),.caseGrid.flow .studioCard h2{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+ .card .filmFacts{font-size:11px;gap:1px 6px;margin-top:5px;line-height:1.5}
+ .card .filmFacts span{gap:3px;white-space:nowrap}.card .filmFacts span:before{border-width:3px 0 3px 5px}
+ .productLine{gap:4px;margin-top:4px}.productLine .brand{font-size:12px;line-height:1.45}.versions{font-size:11px}
+ .card .cnChip{padding:4px 6px;font-size:11px;margin-top:5px}
+ .poster span{padding:2px 4px;font-size:10px}.poster .fallback{font-size:12px;padding:7%;padding-right:20%}.fallback small{font-size:9px;letter-spacing:0}
+ .fav{font-size:17px;width:29px;height:29px}.fav:after{content:"";position:absolute;inset:-6px}
+ .directory{gap:0 14px;align-items:stretch;margin-top:12px}
+ .directory a{font-size:15px;flex-direction:column;gap:3px;padding:12px 0;overflow-wrap:anywhere}
+ .directory small{align-self:start;font-size:11px}
+ #page>h1,.lead h1,.studioHead h1{font-size:22px}.lead,.studioHead{padding:18px}
+ .lead p,.studioHead p,.trail,.detailMeta,.evidence{font-size:12px}
+ .filmTitle h1,.detail h2,.viewing h2{font-size:18px}.filmTitle .translation,.script p{font-size:14px}.filmTitle .filmFacts{font-size:12px}
+ .series{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;max-height:300px;gap:6px}
+ .series a{padding:8px}.series b{font-size:13px;margin:0}.series .translation{font-size:12px}
+ .series .filmFacts,.series .versionInfo{font-size:11px;gap:2px 6px}
+ .caseGrid{margin:12px 0 24px}.studioCard{padding:10px;min-width:0;border-radius:10px}
+ .studioCard h2{font-size:15px;margin:8px 0 4px}.studioCard .creditTop{gap:3px}
+ .studioCard :is(.creditTop,.credit,.translation,p){font-size:12px;line-height:1.55}
+ .creditTop span,.caseDate{font-size:11px}.credit{margin:8px 0 5px}
+ .studioCard p{margin-bottom:10px}.cnActions>*{text-align:center;flex:auto}
+ .studioCard:only-child{padding:16px}.studioCard:only-child h2{font-size:18px}
+ footer.wrap{margin-top:32px;font-size:11px}
+}
+@media(max-width:365px){
+ .logo{font-size:14px}.mode button,#annual{padding:7px 5px}
+ #marketNav{flex-wrap:wrap}#marketNav a{flex:1 1 45%}
+ .caseSearch input{min-width:100px}.actions>*{padding:8px!important;font-size:12px!important}
+}
