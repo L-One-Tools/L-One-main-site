@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>世界智能健康大赏 · L-One</title>
 <meta name="description" content="从智能手环、手表、戒指到居家健康设备，按品牌、品类、片长和创作场景浏览全球智能健康广告、文案与分镜灵感。">
+<link rel="canonical" href="https://l-one.asia/store/health/">
+<meta property="og:title" content="世界智能健康大赏 · L-One">
+<meta property="og:type" content="website">
+<meta property="og:description" content="从国内创作到海外原片，按品牌、产品、片型选看智能健康广告，查阅编导脑图和已收录的双语字幕。">
+<meta property="og:url" content="https://l-one.asia/store/health/">
 <meta property="og:image" content="https://l-one.asia/store/health/cover.jpg">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="stylesheet" href="health.css">
@@ -20,16 +25,19 @@
 <main class="wrap">
 <div id="feature"></div>
 <section id="catalog">
-<div id="cats" aria-label="品类"></div>
+<div id="marketNav" class="cnNav" aria-label="观看地区与创作档案"><a data-market="all" href="?">全部影片</a><a data-market="cn" href="?market=cn">国内片库</a><a data-market="pair" href="?market=pair">中外对照</a><a href="#china">国内创作档案 ↗</a></div>
+<div id="marketNote"></div>
+<div id="cats"  aria-label="品类"></div>
+<div class="season"><button id="annual" aria-pressed="false"></button><span id="cutoff">截至 12 月 27 日 · 片长 ≤ 8 分钟</span><div class="mode"><button id="byProduct">按产品</button><button id="byFilm">按影片</button></div></div>
 <div class="controls">
-<label class="search"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="10" r="7"/><path d="m16 16 6 6"/></svg><input type="search" id="q" aria-label="搜索" placeholder="搜品牌、型号、功能或人物场景"></label>
+<label class="search"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="10" r="7"/><path d="m16 16 6 6"/></svg><input type="search" id="q" aria-label="搜索" placeholder="搜原片标题、译题、品牌或型号"></label>
 <button id="filter" aria-expanded="false" aria-controls="filters">筛选 ＋</button><button id="export">导出清单 ↓</button>
 </div>
-<div id="filters" hidden><select id="region" aria-label="品牌关联地区"></select><select id="brand" aria-label="品牌"></select><select id="tag" aria-label="功能"></select><select id="length" aria-label="时长"><option value="">所有片长</option><option value="30">30 秒以内</option><option value="60">31 秒至 1 分钟</option><option value="300">1 至 5 分钟（不含 1 分钟）</option></select><select id="transcript" aria-label="字幕状态"><option value="">全部字幕状态</option><option value="voice">有语音字幕</option><option value="fx">仅音乐与音效</option><option value="missing">暂无可用字幕</option></select><button id="reset">重置</button></div>
-<div id="count" aria-live="polite"></div><div id="grid"></div>
+<div id="filters" hidden><select id="kind" aria-label="影片类型"></select><select id="format" aria-label="辅助标签"></select><select id="tech" aria-label="制作技术"></select><select id="ranking" aria-label="排序"><option value="">按来源日期</option><option value="views">播放量从高到低</option></select><select id="sourceKind" aria-label="来源类型"></select><select id="platform" aria-label="发布平台"></select><select id="scope" aria-label="型号范围"></select><select id="region" aria-label="品牌关联地区"></select><select id="brand" aria-label="品牌"></select><select id="tag" aria-label="功能"></select><select id="length" aria-label="时长"><option value="">所有片长</option><option value="30">30 秒以内</option><option value="60">31 秒至 1 分钟</option><option value="300">1 至 5 分钟（不含 1 分钟）</option><option value="480">5 至 8 分钟（不含 5 分钟）</option></select><select id="transcript" aria-label="字幕状态"><option value="">全部字幕状态</option><option value="voice">有语音字幕</option><option value="fx">仅音乐与音效</option><option value="missing">本站尚未收录</option></select><button id="reset">重置</button></div>
+<div class="resultsHead"><div id="count" aria-live="polite"></div><details class="guide"><summary>片型与数据说明</summary><div><p>每片只选一个主类。依据原题、发布说明及电视广告档案，未能判断的列为待核。第一视角、开箱等也可作辅助标签。动画、UI 动画与 AIGC 属于制作技术，仅展示有证据的标签。</p><p>日期采用平台记录的原始时区。iSpot 的日期为档案发布日。播放量采集于 2026 年 12 月 27 日，详情页可查精确时间。平台计数规则各异，播放量仅供选片参考，不能代表质量或商业效果。原标题及译题中的产品主张来自发布方。</p><dl><div><dt>TVC</dt><dd>有电视广告档案或明确电视投放记录，优先于剧情等表现形式。</dd></div><div><dt>发布会</dt><dd>具名发布活动的讲解或发布环节。</dd></div><div><dt>产品发布</dt><dd>新品揭晓、预告、开售或首次亮相，排除发布会实录。</dd></div><div><dt>访谈</dt><dd>有明确受访对象和采访语境。</dd></div><div><dt>问答</dt><dd>以提问和作答为核心，未确认采访形式。</dd></div><div><dt>幕后花絮</dt><dd>以拍摄现场或制作过程为主。</dd></div><div><dt>开箱</dt><dd>标题明确以开箱和初次展示为主。</dd></div><div><dt>产品体验与测评</dt><dd>明确的试用、评价、测试、对比或购买判断。</dd></div><div><dt>功能演示与教程</dt><dd>演示具体功能、操作步骤、设置或用法。</dd></div><div><dt>知识科普与培训</dt><dd>解释专业概念、原理或培训知识。</dd></div><div><dt>Vlog</dt><dd>以跟随人物日常、一日记录或行前准备为线索。</dd></div><div><dt>第一视角与样片</dt><dd>重点为设备拍摄的素材或第一视角记录。</dd></div><div><dt>人物与品牌故事</dt><dd>通过具体人物经历、用户讲述或品牌故事展开。</dd></div><div><dt>剧情广告</dt><dd>发布资料能确认设定、事件和故事发展。</dd></div><div><dt>搞笑短片</dt><dd>发布方明确以喜剧、笑点或戏仿为主。</dd></div><div><dt>促销导购</dt><dd>核心信息为价格、折扣、购买渠道或优惠。</dd></div><div><dt>商业广告</dt><dd>来源明确标为广告，未确定电视投放或更具体叙事体裁。</dd></div><div><dt>产品介绍</dt><dd>围绕产品外观、特性、用途或定位展开介绍。</dd></div><div><dt>待核</dt><dd>题名与可见发布资料不足以判断主类，留待看原片。</dd></div></dl></div></details></div><div id="grid"></div>
 </section>
 <article id="page" hidden></article>
 </main>
-<footer class="wrap"><strong>L-One　/　世界智能健康大赏</strong><p>收录品牌公开影片，点击后由 YouTube 提供播放。封面和视频可能受网络及地区限制。字幕与脑图随站点保存，收藏仅存于当前浏览器。<span id="offlineState"></span></p><p>片名和品牌引句取自发布页。中文摘要依据发布信息整理。选题、口播和分镜为独立创作，非品牌逐字稿。资料用于广告研究，功能以当地产品说明为准，不提供诊疗或营养建议。</p></footer>
+<footer class="wrap"><strong>L-One　/　世界智能健康大赏</strong><p>按平台发布记录收录，地区版、剪辑版和转载可能使用相同素材。品牌频道依据账号归类，其他来源不代表品牌背书。YouTube、哔哩哔哩按需加载，iSpot 及限制嵌入的影片跳转原站。封面和视频可能受网络及地区限制。已收录的字幕可切换原文与中文并下载，收藏仅存于当前浏览器。<span id="offlineState"></span></p><p>电视广告档案日期为档案发布日。片名和品牌引句取自发布页。中文摘要依据发布信息整理。选题、口播和分镜为独立创作，非品牌逐字稿。资料用于广告研究，功能以当地产品说明为准，不提供诊疗或营养建议。</p></footer>
 <noscript>请开启 JavaScript 以浏览影片。</noscript>
 </body></html>
