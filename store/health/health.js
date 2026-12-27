@@ -21,7 +21,7 @@ function changeYear(on){
  annual=on;
  const u=new URL(location.href);
  if(on)u.searchParams.set('year','2026');else u.searchParams.delete('year');
- if(location.protocol!=='file:')history.replaceState(null,'',u);
+ if(location.protocol!=='file:')history.replaceState(history.state,'',u);
  if(!location.hash)hero();
 }
 const cats=['手表','手环','戒指','眼镜','耳机','其他穿戴','空间监测','健康器械','营养补充'];
@@ -90,7 +90,7 @@ function caseCard(p){
  (linked?'<a href="'+fullURL(linked)+'" title="'+esc(linked.title)+'">B站选片 →</a>':'')+
  (pair.length?'<a href="'+fullURL(pair[0])+'/original">海外对照 →</a>':'')+'</div></article>';
 }
-function studio(id){
+function studio(id,restore){
  if(id && /^\d+$/.test(id) && !project(id)){$('page').innerHTML=trail()+'<p>这条创作档案已下架。</p><a href="#china">查看现有创作档案 →</a>';return}
  const focus=project(id);
  const subset=focus?[focus]:projects;
@@ -108,9 +108,12 @@ function studio(id){
   rows=subset.filter(p=>(group==='全部'||group===p.group)&&[p.title,p.brand,p.publisher,p.credit,p.idea,p.zh,p.model,p.platform,p.date].join(' ').toLowerCase().includes(q));
   if(!focus)$('caseTotal').textContent=rows.length+' 条';
   $('caseGrid').innerHTML=rows.map(caseCard).join('')||'<p>暂无匹配作品</p>';
+  layoutCards();
  }
  if(!focus){
-  $('caseSearch').value=brand;
+  $('caseSearch').value=restore?.query??brand;
+  group=restore?.group||'全部';
+  for(const node of $('caseTabs').children)node.setAttribute('aria-pressed',node.dataset.group===group);
   $('caseSearch').oninput=draw;
   $('caseTabs').onclick=e=>{
    const b=e.target.closest('[data-group]');if(!b)return;
@@ -154,7 +157,7 @@ document.addEventListener('error',e=>{
  else el.hidden=true;
 },true);
 document.addEventListener('load',e=>{const el=e.target;if(el.tagName==='IMG'&&el.naturalWidth<=120&&el.src.includes('maxresdefault'))el.src=el.src.replace('maxresdefault','hqdefault')},true);
-function fallback(f){return '<div class="fallback">'+esc(label(f))+'<small>'+esc(f.platform)+'　/　'+time(f.duration)+'</small></div>'}
+function fallback(f,showTime=true){return '<div class="fallback">'+esc(label(f))+'<small>'+esc(f.platform)+(showTime?'　/　'+time(f.duration):'')+'</small></div>'}
 const number=new Intl.NumberFormat('zh-CN');
 const viewText=f=>f.views===null?'播放量暂未核实':number.format(f.views)+' 次播放';
 const productText=f=>(f.variant||f.model)+'｜'+f.category;
@@ -176,6 +179,64 @@ function evidence(f){
   (f.techProof?'<dt>技术依据</dt><dd>'+esc(f.techProof)+'</dd>':'')+
   '<dt>数据来源</dt><dd><a target="_blank" rel="noopener" href="'+esc(f.dataUrl)+'">'+esc(f.method)+' ↗</a></dd></dl><p>播放量为采集时的平台公开计数，仅供选片参考，不能代表作品质量或商业效果。</p></details>';
 }
+function stepSlide(direction){
+ slide=(slide+direction+latest.length)%latest.length;
+ hero();
+}
+
+// Leave screen edges to the browser's back/forward gestures.
+let swipe=null,ignoreClickUntil=0;
+document.addEventListener('pointerdown',e=>{
+ ignoreClickUntil=0;
+ swipe=null;
+ if(e.pointerType!=='touch'||!e.isPrimary||e.clientX<26||innerWidth-e.clientX<26)return;
+ const area=e.target.closest('.hero,.poster,.cardTitle');
+ if(!area||e.target.closest('button')||(!area.matches('.hero')&&!compact.matches))return;
+ swipe={area,id:e.pointerId,x:e.clientX,y:e.clientY};
+},{passive:true});
+document.addEventListener('pointercancel',()=>{swipe=null});
+document.addEventListener('pointerup',e=>{
+ if(!swipe||swipe.id!==e.pointerId)return;
+ const {area,x,y}=swipe;swipe=null;
+ const dx=e.clientX-x,dy=e.clientY-y;
+ if(!area.isConnected||Math.abs(dx)<35||Math.abs(dx)<1.6*Math.abs(dy))return;
+ ignoreClickUntil=performance.now()+450;
+ if(area.matches('.hero'))stepSlide(dx<0?1:-1);
+ else if(dx>60)area.click();
+},{passive:true});
+document.addEventListener('click',e=>{
+ if(e.detail&&performance.now()<ignoreClickUntil){e.preventDefault();e.stopImmediatePropagation()}
+},true);
+
+// Keep source and keyboard order. Only the row spans depend on card height.
+const compact=matchMedia('(max-width:720px)');
+const cardObserver=window.ResizeObserver&&new ResizeObserver(entries=>{
+ for(const {target} of entries){
+  if(target.isConnected&&target.offsetHeight)sizeCard(target,target.offsetHeight);
+ }
+});
+function sizeCard(card,height){
+ const rows=Math.ceil((height+16)/8);
+ if(card.style.getPropertyValue('--rows')!==String(rows))card.style.setProperty('--rows',rows);
+}
+function layoutCards(){
+ if(!cardObserver)return;
+ cardObserver.disconnect();
+ const nodes=[];
+ for(const grid of document.querySelectorAll('.tiles,.caseGrid')){
+  grid.classList.remove('flow');
+  if(!compact.matches||grid.closest('[hidden]')||grid.children.length<2)continue;
+  nodes.push(...grid.children);
+ }
+ const heights=nodes.map(node=>node.offsetHeight);
+ nodes.forEach((node,i)=>{
+  sizeCard(node,heights[i]);
+  node.parentNode.classList.add('flow');
+  cardObserver.observe(node);
+ });
+}
+compact.addEventListener?.('change',layoutCards);
+
 function hero(){
  for(const link of $('marketNav').querySelectorAll('[data-market]')){
   const m=link.dataset.market,params=new URLSearchParams();
@@ -194,12 +255,15 @@ function hero(){
  <div class="heroText">${filmHeading(f,'h1')}</div>
  <span class="heroMeta">${esc(f.kind)}　·　${time(f.duration)}　　查看原片 ↗</span></a>
  <div class="pager">0${slide+1} <b>/ 0${latest.length}</b><div class="push"></div><button data-dir="-1" aria-label="上一条">←</button><button data-pause aria-label="${paused?'继续轮播':'暂停轮播'}">${paused?'▷':'Ⅱ'}</button><button data-dir="1" aria-label="下一条">→</button></div></div>`;
- clearInterval(timer);if(!paused)timer=setInterval(()=>{if(!document.hidden&&!$('feature').matches(':focus-within,:hover')){slide=(slide+1)%latest.length;hero()}},7500);
+ for(const line of $('feature').querySelectorAll('.overline,.original,.translation,.heroMeta'))line.title=line.textContent;
+ if(!paused)timer=setInterval(()=>{
+  if(!document.hidden&&!swipe&&!$('feature').matches(':focus-within')&&!(matchMedia('(hover:hover)').matches&&$('feature').matches(':hover')))stepSlide(1);
+ },7500);
 }
 function fav(f){return `<button class="fav ${saved.has(f.id)?'active':''}" aria-label="收藏影片 ${esc(f.title)}" aria-pressed="${saved.has(f.id)}" data-save="${f.id}">${saved.has(f.id)?'♥':'♡'}</button>`}
 function card(f,solo=false){
  const count=solo?1:(current?films:matched).filter(x=>key(x)===key(f)).length;
- return `<div class="card"><a class="poster" href="${fullURL(f)}" aria-label="${esc(f.title)}">${fallback(f)}${thumb(f)}<span>${time(f.duration)}</span></a>${fav(f)}
+ return `<div class="card"><a class="poster" href="${fullURL(f)}" aria-label="${esc(f.title)}">${fallback(f,false)}${thumb(f)}<span>${time(f.duration)}</span></a>${fav(f)}
  <a class="cardTitle" href="${fullURL(f)}">${filmHeading(f)}</a>
  <div class="productLine"><a class="brand" title="${esc(f.brand)} 品牌主页" href="${brandURL(f.brand)}">${esc(productText(f))}</a>${count>1?'<a class="versions" href="'+fullURL(f)+'">'+count+' 支</a>':''}</div>${sourceChip(f)}</div>`;
 }
@@ -219,7 +283,8 @@ function trackType(f){
  const d=studyData[f.id];
  return !d?.cues?.length?(Study.saved.has(f.id)?'voice':'missing'):d.fx?'fx':'voice';
 }
-function catalog(more=false){
+function catalog(more=false){renderCatalog(more);layoutCards()}
+function renderCatalog(more){
  if(more!==true)limit=36;
  $('annual').textContent='2026 年度片库 · '+annualFilms.filter(f=>featureList.includes(f)).length;
  $('annual').setAttribute('aria-pressed',annual);
@@ -261,7 +326,7 @@ function detail(f,original=f){
  <div class="detailMeta">${esc(productText(f))}　·　${esc(f.kind)}　·　${time(f.duration)}　·　${esc(f.channel)}${[...f.formats,...f.tech].map(t=>'<span>'+esc(t)+'</span>').join('')}</div>
  ${evidence(f)}
  <div class="actions"><a class="primary" href="${src(f)}" target="_blank" rel="noopener">原片与发布原文 ↗</a><button data-save="${f.id}">${saved.has(f.id)?'♥ 已收藏':'♡ 收藏影片'}</button><button data-link>复制链接</button></div>
- ${versions.length>1?'<h2>该产品及相关版本 · '+versions.length+' 条</h2><div class="series">'+versions.map((x,j)=>'<a class="'+(j===index?'selected':'')+'" href="'+fullURL(x)+'">'+filmHeading(x,'b')+'<div class="versionInfo">'+esc(productText(x))+'　·　'+time(x.duration)+'　·　'+esc(x.kind)+'</div>'+'</a>').join('')+'</div>':''}
+ ${versions.length>1?'<h2>该产品及相关版本 · '+versions.length+' 条</h2><div class="series" id="seriesList">'+versions.map((x,j)=>'<a class="'+(j===index?'selected':'')+'" href="'+fullURL(x)+'">'+filmHeading(x,'b')+'<div class="versionInfo">'+esc(productText(x))+'　·　'+time(x.duration)+'　·　'+esc(x.kind)+'</div>'+'</a>').join('')+'</div>':''}
  ${f.chapters.length?'<h2>原片章节</h2><div class="chips">'+f.chapters.map(([t,label])=>'<button data-start="'+t+'">'+time(t)+'　'+esc(label)+'</button>').join('')+'</div>':''}
  </div><aside id="study" aria-label="编导资料"></aside></div>
  <div class="detail"><div>
@@ -275,7 +340,18 @@ function detail(f,original=f){
  <h3 style="margin:22px 0 6px">三镜头构想</h3><ol class="shots">${f.shots.map(s=>'<li>'+esc(s)+'</li>').join('')}</ol><div class="muted">以上为独立创意练习，原片台词与镜头请看上方视频。</div>`)+`
  </div></div>`+(others.length?section(f.brand+' 的其他产品',products(others).slice(0,4)):section('同品类灵感',products(films.filter(x=>x.category===f.category&&key(x)!==key(f))).slice(0,4)));
 }
+// Use the browser's own history stack, including native edge navigation.
+const positions=new Map();
+let entry=null;
 function route(){
+ if(entry){
+  positions.set(entry,{y:scrollY,query:$('caseSearch')?.value,group:$('caseTabs')?.querySelector('[aria-pressed=true]')?.dataset.group,
+   list:$('seriesList')?.scrollTop,open:[...document.querySelectorAll('#page details')].map(el=>el.open)});
+ }
+ const target=history.state?.healthEntry;
+ entry=target||String(performance.now());
+ if(!target&&location.protocol!=='file:')history.replaceState({...history.state,healthEntry:entry},'');
+ const restore=positions.get(entry);
  clearInterval(timer);
  let path=location.hash.slice(1),[view,id]=path.split('/');try{id=decodeURIComponent(id||'')}catch{id=''}
  const f=films.find(x=>x.id===id);
@@ -284,11 +360,11 @@ function route(){
  $('savedCount').textContent=saved.size?' '+saved.size:'';
  $('feature').hidden=$('catalog').hidden=!!path;$('page').hidden=!path;$('page').innerHTML='';
  document.title='世界智能健康大赏 · L-One';
- if(!path){hero();catalog(true);window.scrollTo(0,prev?backScroll:0);return}
+ if(!path){hero();catalog(true);window.scrollTo(0,restore?.y??(prev?backScroll:0));return}
  if(view==='film'&&f){
   const selected=f.cnType==='同版教程'&&!path.endsWith('/original')?(findFilm(f.cnTarget)||f):f;
   detail(selected,f);$('page').dataset.playing=selected.id;Study.mount(selected);document.title=selected.title+' · '+document.title;
- }else if(view==='china'){studio(id);document.title='国内创作档案 · '+document.title}
+ }else if(view==='china'){studio(id,restore);document.title='国内创作档案 · '+document.title}
  else if(view==='brand'&&brands.includes(id)){
  const arr=films.filter(x=>x.brand===id);const cases=projects.filter(p=>p.brand===id);document.title=id+' · '+document.title;
  $('page').innerHTML=trail(' / <a href="#brands">品牌索引</a>')+'<div class="lead"><div class="overline">'+esc(arr[0].region)+'　/　品牌主页</div><h1>'+esc(id)+'</h1><p>'+stats(arr)+'</p></div>'+(cases.length?'<div class="cnNav"><a href="#china/'+encodeURIComponent(id)+'">国内创作档案 · '+cases.length+' 条 →</a></div>':'')+(arr.some(domestic)?section('国内平台选片',arr.filter(domestic),0,true):'')+section('最近入库',arr.slice(0,3),0,true)+section('全部产品',arr);
@@ -297,7 +373,12 @@ function route(){
  }else if(view==='saved'){
  const arr=films.filter(x=>saved.has(x.id));$('page').innerHTML=trail()+(arr.length?section('我的收藏',arr,0,true):'<div class="empty">还没有收藏。点击影片封面右上角的 ♡，留作下一次选题。</div>');
  }else{$('page').innerHTML=trail()+'<p>这条记录已下架或链接已失效。</p>'}
- scrollTo(0,0);
+ layoutCards();
+ if(restore){
+  document.querySelectorAll('#page details').forEach((el,i)=>{el.open=!!restore.open[i]});
+  if($('seriesList'))$('seriesList').scrollTop=restore.list||0;
+ }
+ scrollTo(0,restore?.y||0);
 }
 function download(){
  const data=[['品牌','品类','产品型号','关键词','品牌关联地区','发布账号或档案','来源日期','时长','广告原题','品牌原句或片名摘录','编导摘要（旧库）','中文选题或原创 Slogan','人群','原创中文口播','构想 01','构想 02','构想 03','广告封面','原片与原文','补充来源','平台','来源类型','影片类型','型号范围','衍生款或系列','同片其他型号','编导观察','型号依据','中文译题','翻译状态','日期性质','平台发布时间','时区','北京时间','入库日期','公开播放量','播放量状态','采集时间','辅助标签','制作技术','技术依据','主类依据','数据字段','核验链接','核验日期','国内关系','国内平台','国内片名或原帖节选','国内网址','判断依据','国内创作链接','中文字幕','频道固定编号','频道主页','来源核对依据','核对地址'],...matched.map(f=>[f.brand,f.category,f.model,f.tags.join('、'),f.region,f.channel,f.date,time(f.duration),f.title,f.quote,f.summary,f.headline,f.focus?'':f.audience,f.copy,...[0,1,2].map(i=>f.shots[i]||''),cover(f),src(f),f.reference[1]||'',f.platform,f.sourceKind,f.kind,f.scope,f.variant,f.also.join('、'),f.focus,f.evidence,f.zhTitle,f.titleStatus,f.dateKind,f.publishedAt,f.timezone,f.beijing,f.added,f.views??'',f.viewState,f.viewsAt,f.formats.join('、'),f.tech.join('、'),f.techProof,f.kindBasis,f.method,f.dataUrl,f.verifiedOn,domestic(f)?'国内发布':f.cnType||'未匹配',domestic(f)?f.platform:f.cnPlatform||'',domestic(f)?f.title:f.cnTitle||'',domestic(f)?f.url:f.cnUrl||'',f.cnReason||'',(f.cnProjects||[]).map(id=>project(id).url).join(' '),'未核实',f.publisherId,f.channelURL,f.sourceReview,f.sourceEvidence])];
@@ -313,7 +394,7 @@ document.addEventListener('click',async e=>{
  if(b.id==='more'){limit+=36;catalog(true);return}
  if(b.id==='annual'){changeYear(!annual);solo=annual||market!=='all';catalog();return}
  if(b.id==='byProduct'||b.id==='byFilm'){solo=b.id==='byFilm';catalog();return}
- if(d.dir||'pause' in d){if(d.dir)slide=(slide+Number(d.dir)+latest.length)%latest.length;else paused=!paused;hero();return}
+ if(d.dir||'pause' in d){if(d.dir)stepSlide(Number(d.dir));else{paused=!paused;hero()}return}
  if('cat' in d){cat=d.cat;catalog();goTopOfCatalog();return}
  if(d.tag){reset();$('tag').value=d.tag;backScroll=0;location.hash='';requestAnimationFrame(()=>{catalog();goTopOfCatalog()});return}
  if(d.save){
