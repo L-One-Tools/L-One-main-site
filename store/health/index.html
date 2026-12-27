@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>世界智能健康大赏 · L-One</title>
+<meta name="description" content="从智能手环、手表、戒指到居家健康设备，按品牌、品类、片长和创作场景浏览全球智能健康广告、文案与分镜灵感。">
+<meta property="og:image" content="https://l-one.asia/store/health/cover.jpg">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="stylesheet" href="health.css">
+<link rel="stylesheet" href="study.css">
+<script defer src="films.js"></script>
+<script defer src="study-data.js"></script>
+<script defer src="study.js"></script>
+<script defer src="health.js"></script>
+</head>
+<body>
+<header><div class="wrap mast"><a href="#" class="logo"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#1839e9"/><path d="M5 21H12L16 10L22 30L27 16L29 21H35" stroke="white" stroke-width="3.2" fill="none" stroke-linejoin="round"/></svg>世界智能健康大赏</a>
+<nav><a href="#brands">品牌索引</a><a href="#saved">收藏<span id="savedCount"></span></a><a href="../">L-One Store ↗</a></nav></div></header>
+<main class="wrap">
+<div id="feature"></div>
+<section id="catalog">
+<div id="cats" aria-label="品类"></div>
+<div class="controls">
+<label class="search"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="10" r="7"/><path d="m16 16 6 6"/></svg><input type="search" id="q" aria-label="搜索" placeholder="搜品牌、型号、功能或人物场景"></label>
+<button id="filter" aria-expanded="false" aria-controls="filters">筛选 ＋</button><button id="export">导出清单 ↓</button>
+</div>
+<div id="filters" hidden><select id="region" aria-label="品牌关联地区"></select><select id="brand" aria-label="品牌"></select><select id="tag" aria-label="功能"></select><select id="length" aria-label="时长"><option value="">所有片长</option><option value="30">30 秒以内</option><option value="60">31 秒至 1 分钟</option><option value="300">1 至 5 分钟（不含 1 分钟）</option></select><select id="transcript" aria-label="字幕状态"><option value="">全部字幕状态</option><option value="voice">有语音字幕</option><option value="fx">仅音乐与音效</option><option value="missing">暂无可用字幕</option></select><button id="reset">重置</button></div>
+<div id="count" aria-live="polite"></div><div id="grid"></div>
+</section>
+<article id="page" hidden></article>
+</main>
+<footer class="wrap"><strong>L-One　/　世界智能健康大赏</strong><p>收录品牌公开影片，点击后由 YouTube 提供播放。封面和视频可能受网络及地区限制。字幕与脑图随站点保存，收藏仅存于当前浏览器。<span id="offlineState"></span></p><p>片名和品牌引句取自发布页。中文摘要依据发布信息整理。选题、口播和分镜为独立创作，非品牌逐字稿。资料用于广告研究，功能以当地产品说明为准，不提供诊疗或营养建议。</p></footer>
+<noscript>请开启 JavaScript 以浏览影片。</noscript>
+</body></html>
