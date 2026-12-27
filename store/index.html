@@ -31,12 +31,21 @@
       }
     }
   </script>
+  <style>
+    .health-link{box-sizing:border-box;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:13px;position:relative;background:#060d99 url("health/cover.jpg") center/100% 100% no-repeat;color:#fff!important;aspect-ratio:3/1;border-radius:14px;margin:0 0 42px;padding:0 5%;text-decoration:none;overflow:hidden}
+    .health-link small{font:600 clamp(9px,1vw,13px)/1.4 Arial,sans-serif;letter-spacing:.16em;color:#e1eaff}
+    .health-link strong{font-size:clamp(25px,3.6vw,52px);line-height:1.25;letter-spacing:-.045em}
+    .health-link span{border-radius:32px;padding:12px 20px;margin-top:10px;background:white;color:#101b91;font-size:14px;font-weight:600;transition:transform .2s}
+    .health-link:hover span{transform:translateX(5px)}
+    @media(max-width:650px){.health-link{aspect-ratio:2.03;background-size:100% 100%,auto 100%;background-position:88% center;margin-bottom:24px;gap:8px;background-image:linear-gradient(90deg,#06087d 0%,#070c94ac 36%,transparent 55%),url("health/cover.jpg")}.health-link strong{max-width:4.1em;font-size:clamp(23px,6.6vw,32px);text-wrap:balance}.health-link small{font-size:8px;letter-spacing:.09em}.health-link span{padding:7px 12px;margin:2px 0 0;font-size:12px}}
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#store-content">跳到主要内容</a>
   <header class="lone-site-header"><div class="lone-site-header__inner"><a class="lone-site-header__logo" href="../index.html#home" aria-label="返回 L-One 首页"><img src="../assets/brand/l1-site-mark-3d-transparent-v1.png" alt=""></a><nav class="lone-site-header__nav" aria-label="主导航"><a href="./" aria-current="page"><strong>Store</strong><span>工具</span></a><a href="../portfolio.html"><strong>Works</strong><span>作品</span></a><a href="../materials/"><strong>Materials</strong><span>素材库</span></a><a href="../library/"><strong>Library</strong><span>卡片库</span></a><a href="../index.html#about"><strong>About</strong><span>L-One</span></a></nav></div></header>
 
   <main class="store-page" id="store-content">
+    <a class="health-link" href="health/"><small>HEALTH FILM ARCHIVE</small><strong>世界智能健康大赏</strong><span>浏览广告库　↗</span></a>
     <section class="store-list-section" aria-label="工具目录">
       <div class="store-browse-controls"><div class="store-categories" role="tablist" aria-label="工具分类"><button type="button" role="tab" id="category-all" data-category="all" aria-selected="true" aria-controls="tool-carousel">全部</button><button type="button" role="tab" id="category-browser" data-category="browser" aria-selected="false" aria-controls="tool-carousel">浏览器插件</button><button type="button" role="tab" id="category-desktop" data-category="desktop" aria-selected="false" aria-controls="tool-carousel">桌面工具</button><button type="button" role="tab" id="category-ai-skill" data-category="ai-skill" aria-selected="false" aria-controls="tool-carousel">AI Skills</button></div><div class="carousel-arrows"><button type="button" data-carousel-prev aria-label="上一个工具" disabled>←</button><button type="button" data-carousel-next aria-label="下一个工具" disabled>→</button></div></div>
       <div class="store-state store-loading" data-loading role="status"><span class="loading-mark" aria-hidden="true"></span><p>正在加载工具资料</p></div>
